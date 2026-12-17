@@ -1,0 +1,7 @@
+cassandra-driver
+fastapi
+uvicorn
+streamlit
+pandas
+requests
+plotly
