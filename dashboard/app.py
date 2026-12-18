@@ -9,11 +9,14 @@ TYPE_LABELS = {"login": "Connexion", "resource_view": "Consultation", "submissio
 TYPE_COLORS = {"Connexion": "#5B6CFF", "Consultation": "#2DD4BF", "Remise": "#F59E0B"}
 PALETTE = ["#5B6CFF", "#8B7CFF", "#2DD4BF", "#60A5FA", "#F59E0B", "#F472B6"]
 
-# username -> sha256(mot de passe). Compte de démo : admin / admin123
-# Pour changer : python -c "import hashlib;print(hashlib.sha256(b'NOUVEAU_MDP').hexdigest())"
-USERS = {
-    "admin": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
-}
+def load_users():
+    try:
+        return dict(st.secrets["users"])
+    except Exception:
+        return {}
+
+
+USERS = load_users()
 
 
 def check_login(user, pwd):
@@ -175,7 +178,9 @@ if not st.session_state.auth:
             user = st.text_input("Nom d'utilisateur")
             pwd = st.text_input("Mot de passe", type="password")
             if st.button("Se connecter", type="primary", width="stretch"):
-                if check_login(user, pwd):
+                if not USERS:
+                    st.error("Aucun compte configuré : voir README (fichier .streamlit/secrets.toml).")
+                elif check_login(user, pwd):
                     st.session_state.auth = True
                     st.rerun()
                 else:
