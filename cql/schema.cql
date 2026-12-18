@@ -3,7 +3,7 @@ WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
 
 USE learning;
 
--- Q1/Q2: أنشطة طالب حسب النهار
+--Q1/Q2 : activités d'un étudiant par jour 
 CREATE TABLE IF NOT EXISTS activities_by_student_day (
     student_id text,
     day date,
@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS activities_by_student_day (
     PRIMARY KEY ((student_id, day), event_time, event_id)
 ) WITH CLUSTERING ORDER BY (event_time DESC, event_id ASC);
 
--- Q3: أنشطة module حسب النهار
+-- Q3: activités d'un module par jour
 CREATE TABLE IF NOT EXISTS activities_by_module_day (
     module_id text,
     day date,

@@ -141,7 +141,6 @@ Les identifiants d'étudiants sont en majuscules (`S001` à `S100`) : Cassandra 
 - La page de connexion protège uniquement l'interface ; l'API n'est pas authentifiée (projet pédagogique).
 - Les consultations de table complète (`verify.py`, `export_data.py`) ne servent qu'à la vérification.
 
-## Utilisation de l'IA
 
 ## Utilisation de l'IA
 
