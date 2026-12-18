@@ -30,7 +30,8 @@ Volume simulé : **100 étudiants** et **10 000 événements** sur 6 modules
 ├── dashboard/
 │   └── app.py                # tableau de bord (Streamlit)
 ├── data/                     # données de démonstration (CSV)
-├── .streamlit/config.toml    # thème du tableau de bord
+├── .streamlit/config.toml           # thème du tableau de bord
+├── .streamlit/secrets.toml.example  # modèle des identifiants (secrets.toml non versionné)
 ├── db.py                     # connexion Cassandra + liste des modules
 ├── verify.py                 # vérification des volumes
 ├── export_data.py            # export des tables en CSV
@@ -110,7 +111,17 @@ Documentation interactive : http://127.0.0.1:8000/docs
 streamlit run dashboard/app.py
 ```
 
-Ouvrir http://localhost:8501. Compte de démonstration : **admin / admin123**.
+Ouvrir http://localhost:8501.
+
+L'accès est protégé par une page de connexion. Les identifiants ne sont pas versionnés :
+copier `.streamlit/secrets.toml.example` vers `.streamlit/secrets.toml`, puis remplacer
+l'empreinte par le SHA-256 du mot de passe choisi, obtenu avec :
+
+```powershell
+python -c "import hashlib;print(hashlib.sha256(b'MOT_DE_PASSE').hexdigest())"
+```
+
+Les identifiants de démonstration sont communiqués à l'enseignant séparément.
 
 ## API
 
@@ -132,4 +143,7 @@ Les identifiants d'étudiants sont en majuscules (`S001` à `S100`) : Cassandra 
 
 ## Utilisation de l'IA
 
-Un assistant d'IA (Claude, Anthropic) a été utilisé comme aide à la compréhension du sujet, à la rédaction de certains scripts (générateur, API) et à la résolution de problèmes techniques. 
+## Utilisation de l'IA
+
+Un assistant d'IA (Claude, Anthropic) a été utilisé comme aide à la compréhension du sujet,
+à la rédaction de certains scripts (générateur, API, tableau de bord) et à la résolution de problèmes techniques. 
