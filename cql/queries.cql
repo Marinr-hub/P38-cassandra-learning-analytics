@@ -31,9 +31,22 @@ WHERE module_id = 'NOSQL' AND day = '2026-12-10' AND event_type = 'submission'
 ALLOW FILTERING;
 
 -- Modification / suppression (peu pertinentes pour un journal d'événements immuable).
--- Exemples à décommenter pour la démonstration ; la clé primaire complète est nécessaire.
+-- Exemples à décommenter pour la démonstration. La clé primaire complète est nécessaire.
+-- Événement de référence : S065 / 2026-12-10 / RESEAUX / fc7108af-e70e-4951-bd28-ca7d598a78c3
+
+-- Modification :
 -- UPDATE activities_by_student_day SET details = 'corrige'
 --   WHERE student_id = 'S065' AND day = '2026-12-10'
---   AND event_time = '2026-12-10 10:15:00+0000' AND event_id = <uuid lu en 0>;
--- Suppression d'une partition ; à répéter dans activities_by_module_day pour rester cohérent :
--- DELETE FROM activities_by_student_day WHERE student_id = 'S065' AND day = '2026-12-10';
+--   AND event_time = '2026-12-10 21:19:33.089000+0000'
+--   AND event_id = fc7108af-e70e-4951-bd28-ca7d598a78c3;
+
+-- Suppression de l'événement dans les deux tables (pour rester cohérent) :
+-- DELETE FROM activities_by_student_day
+--   WHERE student_id = 'S065' AND day = '2026-12-10'
+--   AND event_time = '2026-12-10 21:19:33.089000+0000'
+--   AND event_id = fc7108af-e70e-4951-bd28-ca7d598a78c3;
+-- DELETE FROM activities_by_module_day
+--   WHERE module_id = 'RESEAUX' AND day = '2026-12-10'
+--   AND event_time = '2026-12-10 21:19:33.089000+0000'
+--   AND event_id = fc7108af-e70e-4951-bd28-ca7d598a78c3;
+-- Restauration : COPY FROM des fichiers du dossier data/ (voir README).
